@@ -1,0 +1,20 @@
+# Quotex data collector dependencies
+# The Quotex client (provides the api_quotex package). Pin once a known-good commit is confirmed.
+git+https://github.com/A11ksa/API-Quotex.git#egg=api_quotex
+
+# Storage / analysis
+pandas>=2.0.0
+pyarrow>=14.0.0
+
+# Config
+python-dotenv>=1.0.0
+
+# --- Compatibility pins (required) ---
+# api_quotex calls websockets.connect(extra_headers=...), which was renamed to
+# additional_headers in websockets 13. Must stay < 13.
+websockets>=12,<13
+# api_quotex imports pkg_resources, removed from setuptools 81+.
+setuptools<81
+
+# api_quotex pulls these in transitively, listed here for clarity:
+#   playwright, websockets, pydantic, requests, cloudscraper, beautifulsoup4, loguru, rich

@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Quotex session cache (created by api_quotex at runtime)
+sessions/
+
+# Collected market data
+data/
+
+# Logs
+log-*.txt
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
